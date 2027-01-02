@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-01T05:55:00Z",
- "window_note": "Feed: incidents reported 18 Dec 2026 - 1 Jan 2027. Major panel: last 30 days.",
+ "generated_at": "2027-01-02T05:55:00Z",
+ "window_note": "Feed: incidents reported 19 Dec 2026 - 2 Jan 2027. Major panel: last 30 days.",
  "stats": {
   "month_label": "December 2026",
   "month_incidents": 327,
@@ -9,6 +9,232 @@
   "stats_source_url": "https://cyberattacktracker.com/cyberattacks/2026-12/"
  },
  "items": [
+  {
+   "id": "foxit-2027-01-01",
+   "date": "2027-01-01",
+   "title": "Foxit confirms Admin Console breach; customers told to revoke Entra app secrets",
+   "summary": "Foxit says an authorization flaw in its Admin Console let attackers reach some customers' integration settings and credentials. Mass sign-ins to Foxit SSO apps in 100 tenants were seen on 31 Dec. Affected customer count is unknown; the actor is not named.",
+   "category": "Data breach",
+   "region": "Global",
+   "country": "Multiple",
+   "sector": "IT software / SaaS",
+   "status": "Confirmed by vendor; investigation ongoing",
+   "confidence": "confirmed",
+   "domain": "IT",
+   "crit": false,
+   "impact": 3,
+   "source_name": "The Hacker News",
+   "source_url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+   "lat": null,
+   "lon": null,
+   "major": false
+  },
+  {
+   "id": "zapier-2027-01-01",
+   "date": "2027-01-01",
+   "title": "Zapier discloses internal analytics access that exposed customer records",
+   "summary": "Zapier says an attacker used a team member's account to query its Looker analytics tool between 30 Mar and 27 Jul 2026. Names, emails, hashed passwords and some support ticket content were involved; how the account was compromised is not stated.",
+   "category": "Data breach",
+   "region": "Global",
+   "country": "Multiple",
+   "sector": "IT software / SaaS",
+   "status": "Confirmed by company; access revoked, MFA/SSO enforced",
+   "confidence": "confirmed",
+   "domain": "IT",
+   "crit": false,
+   "impact": 2,
+   "source_name": "The Hacker News",
+   "source_url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+   "lat": null,
+   "lon": null,
+   "major": false
+  },
+  {
+   "id": "github-actions-2026-12-31",
+   "date": "2026-12-31",
+   "title": "GitHub patches undisclosed flaw that could compromise Actions CI/CD workflows",
+   "summary": "GitHub says a control-plane issue could have let an attacker compromise some Actions workflows. It deployed a full fix, with reduced Actions availability on 30 Dec. Exploitation is not stated and no CVE is given; a detailed report is promised.",
+   "category": "Supply chain",
+   "region": "Global",
+   "country": "Multiple",
+   "sector": "IT software / developer platform",
+   "status": "Fixed by vendor; report pending",
+   "confidence": "confirmed",
+   "domain": "IT",
+   "crit": false,
+   "impact": 3,
+   "source_name": "The Hacker News",
+   "source_url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+   "lat": null,
+   "lon": null,
+   "major": false
+  },
+  {
+   "id": "omplocker-2026-12-25",
+   "date": "2026-12-25",
+   "title": "SOCRadar: AI-agent-assisted ransomware hit an Indian GovTech supplier serving utilities and transport",
+   "summary": "SOCRadar reports an operator ran OMPLocker against an unnamed supplier on 11-17 Nov 2026, affecting seven public bodies incl. power utilities and state transport. It assesses AI agents did much of the hands-on work; binaries contain no AI. Victims unnamed; no leak site found.",
+   "category": "Ransomware",
+   "region": "Asia-Pacific",
+   "country": "India",
+   "sector": "Government technology supplier (power utilities, transport affected)",
+   "status": "Vendor research; reported to CERT-In",
+   "confidence": "reported",
+   "domain": "IT",
+   "crit": true,
+   "impact": 3,
+   "source_name": "SOCRadar",
+   "source_url": "https://socradar.io/research/omplocker-ai-agents-ransomware-indian-govtech-supplier/",
+   "lat": 28.61,
+   "lon": 77.21,
+   "domain_note": "IT supplier environment; the source does not describe impact on utility control systems.",
+   "tech": {
+    "family": "OMPLocker (Go and C builds); custom stealer; cloud-deletion script",
+    "actor": "Not named (SOCRadar assesses a financially motivated criminal operator; moderate confidence)",
+    "vector": "Factory-default logins on a pre-production Apache Superset platform and a Keycloak admin account, plus two infostealer credentials; GeoServer flaw and an unauthenticated Docker API used to take more servers.",
+    "how": "The operator moved through the supplier's cloud network, exfiltrated about 55 GB, encrypted files on Windows and Linux hosts and deleted cloud storage objects. SOCRadar assesses an open-source coding agent drove much of the activity under human supervision.",
+    "targets": "Apache Superset, Keycloak, GeoServer, Docker API, Zabbix; downstream public bodies",
+    "cves": [
+     {
+      "id": "CVE-2024-36401",
+      "note": "GeoServer flaw listed by SOCRadar as used for server takeover"
+     }
+    ],
+    "ttps": [
+     {
+      "id": "T1078.001",
+      "name": "Valid Accounts: Default Accounts"
+     },
+     {
+      "id": "T1611",
+      "name": "Escape to Host"
+     },
+     {
+      "id": "T1041",
+      "name": "Exfiltration Over C2 Channel"
+     },
+     {
+      "id": "T1485",
+      "name": "Data Destruction"
+     },
+     {
+      "id": "T1486",
+      "name": "Data Encrypted for Impact"
+     }
+    ],
+    "defend": [
+     "Remove factory logins from analytics and identity platforms, including pre-production systems",
+     "Block unauthenticated Docker API access",
+     "Enable object versioning with retention locks and alert on mass deletion",
+     "Keep offline, tamper-proof backups",
+     "Rotate credentials exposed in vendor environments"
+    ]
+   },
+   "controls": {
+    "note": "Mapped by this dashboard from the attack behaviour described; indicative, not from the source.",
+    "items": [
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 1.5",
+      "name": "Authenticator management",
+      "why": "Default credentials on supplier platforms would have been changed before exposure."
+     },
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 7.3",
+      "name": "Control system backup",
+      "why": "Offline backups limit the damage from encryption and deletion."
+     },
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 6.2",
+      "name": "Continuous monitoring",
+      "why": "Alerts on mass deletion and unusual exfiltration would surface the activity earlier."
+     }
+    ]
+   },
+   "major": false
+  },
+  {
+   "id": "rfef-2026-12-31",
+   "date": "2026-12-31",
+   "title": "Spanish football federation discloses cyberattack on Fenix licensing platform",
+   "summary": "RFEF says an attack hit Fenix, used to register players, coaches and referees and issue licences. Disruption is expected while it is restored and the data regulator was notified. Whether personal data was accessed is not known; no one has claimed it.",
+   "category": "Cyberattack",
+   "region": "Europe",
+   "country": "Spain",
+   "sector": "Sport federation",
+   "status": "Confirmed by organisation; restoring",
+   "confidence": "confirmed",
+   "domain": "IT",
+   "crit": false,
+   "impact": 2,
+   "source_name": "The Record",
+   "source_url": "https://therecord.media/spain-football-rfef-cyberattack",
+   "lat": 40.42,
+   "lon": -3.7,
+   "major": false
+  },
+  {
+   "id": "bittensor-2026-12-30",
+   "date": "2026-12-30",
+   "title": "Bittensor network halted after roughly $36M exploit of an unpatched library flaw",
+   "summary": "ThreatsDay reports attackers used a flaw in a RISC Zero library (fixed 15 Dec) to take over six accounts and move about 229,000 TAO; around 91,000 TAO was recovered. No CVE is given in the source.",
+   "category": "Vulnerability exploited",
+   "region": "Global",
+   "country": "Multiple",
+   "sector": "Cryptocurrency",
+   "status": "Reported; partly recovered",
+   "confidence": "reported",
+   "domain": "IT",
+   "crit": false,
+   "impact": 2,
+   "source_name": "The Hacker News (ThreatsDay)",
+   "source_url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+   "lat": null,
+   "lon": null,
+   "major": false
+  },
+  {
+   "id": "forgejo-2027-01-01",
+   "date": "2027-01-01",
+   "title": "Forgejo flaw (CVSS 9.9) that exposes repository secrets exploited on Codeberg",
+   "summary": "ThreatsDay reports CVE-2026-159194 could let attackers reach repository secrets and was exploited on Codeberg in December. Fixed in Forgejo v15.0.15 and v17.0.5.",
+   "category": "Vulnerability exploited",
+   "region": "Global",
+   "country": "Multiple",
+   "sector": "IT software / developer platform",
+   "status": "Patch available",
+   "confidence": "reported",
+   "domain": "IT",
+   "crit": false,
+   "impact": 2,
+   "source_name": "The Hacker News (ThreatsDay)",
+   "source_url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+   "lat": null,
+   "lon": null,
+   "major": false
+  },
+  {
+   "id": "privat24-2026-12-31",
+   "date": "2026-12-31",
+   "title": "PrivatBank Privat24 outage listed as DDoS attack",
+   "summary": "Cyber Attack Tracker lists a DDoS attack on Ukraine's PrivatBank causing a Privat24 outage on 31 Dec, marked resolved. No bank statement was read for this entry.",
+   "category": "DDoS",
+   "region": "Europe",
+   "country": "Ukraine",
+   "sector": "Finance",
+   "status": "Resolved (per tracker)",
+   "confidence": "reported",
+   "domain": "IT",
+   "crit": true,
+   "impact": 2,
+   "source_name": "Cyber Attack Tracker",
+   "source_url": "https://cyberattacktracker.com/cyberattacks/2026-12/",
+   "lat": 50.45,
+   "lon": 30.52,
+   "major": false
+  },
   {
    "id": "zoho-2026-12-31",
    "date": "2026-12-31",
@@ -67,7 +293,18 @@
    "source_name": "The Record",
    "source_url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
    "lat": null,
-   "lon": null
+   "lon": null,
+   "tech": {
+    "family": "Not disclosed",
+    "actor": "Not named",
+    "vector": "Not disclosed; cases include third-party providers (Hanseatic Bank via a third party, Qonto via Cegid)",
+    "how": "Banks in six countries restricted online services over two weeks, some after confirmed incidents and some as a precaution. No authority has linked the cases.",
+    "cves": [],
+    "defend": [
+     "Review third-party and supplier access to banking services (general guidance)",
+     "Prepare service-restriction and customer-communication playbooks (general guidance)"
+    ]
+   }
   },
   {
    "id": "us-water-billing-2026-12-30",
@@ -287,7 +524,52 @@
    "source_name": "The Hacker News",
    "source_url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
    "lat": null,
-   "lon": null
+   "lon": null,
+   "tech": {
+    "family": "Not applicable (vulnerability CVE-2026-149358, exploited as a zero-day)",
+    "actor": "Not named.",
+    "vector": "Predictable credentials of a built-in privileged account on the web management interface; the attacker needs to reach that interface.",
+    "how": "Gives administrative access, exposes supervision data, and allows changes to set points, schedules and alarms, which could disrupt refrigeration and HVAC supervision. CAREL says it detected exploitation in November 2026.",
+    "cves": [
+     {
+      "id": "CVE-2026-149358",
+      "note": "CAREL boss supervisors, weak credentials, CVSS 9.3"
+     }
+    ],
+    "defend": [
+     "Update to Service Pack 1.15.0, or Service Pack 1.15.0 hotfix 20260501, released in December 2026.",
+     "CAREL says the risk is significantly reduced if the product is not directly reachable from the internet."
+    ]
+   },
+   "controls": {
+    "note": "Mapped by this dashboard from the attack behaviour described; indicative, not from the source.",
+    "items": [
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 1.5",
+      "name": "Authenticator management",
+      "why": "Factory or predictable credentials on a built-in account are removed or changed."
+     },
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 1.13",
+      "name": "Access via untrusted networks",
+      "why": "Management access from outside is blocked or must come through a controlled remote-access path."
+     },
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 5.2",
+      "name": "Zone boundary protection",
+      "why": "A boundary device keeps the web interface unreachable from the internet."
+     },
+     {
+      "std": "IEC 62443-2-3",
+      "ref": "",
+      "name": "Patch management",
+      "why": "A process to apply the vendor's fixed service pack promptly."
+     }
+    ]
+   }
   },
   {
    "id": "wyoming-2026-12-28",
@@ -307,7 +589,17 @@
    "major": true,
    "source_name": "SecurityWeek",
    "source_url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
-   "domain": "IT"
+   "domain": "IT",
+   "tech": {
+    "family": "Not disclosed",
+    "actor": "Not named",
+    "vector": "Not disclosed",
+    "how": "Four attacks on state systems in December led the governor to declare an emergency; personal data was stolen but scope was not stated. Systems are being rebuilt.",
+    "cves": [],
+    "defend": [
+     "Maintain tested offline backups and rebuild procedures (general guidance)"
+    ]
+   }
   },
   {
    "id": "kev-2026-12-28",
@@ -332,16 +624,16 @@
   {
    "id": "halopsa-2026-12-28",
    "date": "2026-12-28",
-   "title": "HaloPSA zero-day 'Halo2Shell' exploited; Halo confirms, CISA lists it",
-   "summary": "Halo confirmed limited exploitation of the no-CVE Halo2Shell zero-day on unpatched self-hosted HaloPSA servers (activity from 27 Dec); hosted instances are patched with no sign of compromise. Huntress saw one organisation hit. The flaw appears in CISA's exploited list as of 31 Dec.",
+   "title": "HaloPSA 'Halo2Shell' flaw (CVE-2026-160777) exploited; CISA sets 3 Jan deadline",
+   "summary": "Halo confirmed exploitation of an authentication bypass (CVSS v4 9.3) on some unpatched self-hosted HaloPSA instances. CISA listed it on 31 Dec with a 3 Jan federal deadline. Fixed in 2.250.115 (stable) and 2.264.9 (beta); widespread automated scanning reported.",
    "category": "Vulnerability exploited",
    "region": "Global",
    "country": "Multiple",
    "sector": "IT software",
-   "status": "Confirmed by vendor; patches available",
+   "status": "Confirmed by vendor; patches available; CISA KEV",
    "confidence": "confirmed",
    "source_name": "The Hacker News",
-   "source_url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+   "source_url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
    "domain": "IT",
    "crit": false,
    "impact": 3,
@@ -408,6 +700,26 @@
    "domain": "IT",
    "crit": false,
    "major": false
+  },
+  {
+   "id": "cadastre-fr-2026-12-28",
+   "date": "2026-12-28",
+   "title": "France's tax authority confirms data theft from the cadastre.gouv.fr land-registry portal",
+   "summary": "The DGFiP says an unknown actor broke into the cadastre portal overnight on 23-24 December and took user-account access details plus cadastral records on parcels, premises and owners. The portal was shut on 24 December and stays closed; impots.gouv.fr accounts are said not to be affected. Number of people affected not yet known.",
+   "category": "Data breach",
+   "region": "Europe",
+   "country": "France",
+   "sector": "Government (tax / land registry)",
+   "status": "Confirmed by ministry; portal closed; complaint being filed",
+   "confidence": "confirmed",
+   "domain": "IT",
+   "crit": true,
+   "impact": 3,
+   "source_name": "Generation NT (citing DGFiP / Ministry of Economy statements)",
+   "source_url": "https://www.generation-nt.com/actualites/cadastre-vol-donnees-dgfip-cyberattaque-2086717",
+   "major": false,
+   "lat": 48.8566,
+   "lon": 2.3522
   },
   {
    "id": "winbond-2026-12-27",
@@ -576,7 +888,17 @@
    "impact": 3,
    "lat": 46.6,
    "lon": 2.4,
-   "major": true
+   "major": true,
+   "tech": {
+    "family": "Not disclosed",
+    "actor": "Not named",
+    "vector": "Not disclosed",
+    "how": "SUEZ suspended customer portals, its app and local services after a cyberattack. The company says water infrastructure is unaffected and no data leak is confirmed.",
+    "cves": [],
+    "defend": [
+     "Segment customer-facing IT from process-control networks (general guidance)"
+    ]
+   }
   },
   {
    "id": "netscaler-2026-12-24",
@@ -616,7 +938,17 @@
    "lat": 37.4,
    "lon": -122.1,
    "source_name": "Security Affairs",
-   "source_url": "https://securityaffairs.com/206852/ai/hackers-breach-google-testing-environment-and-steal-gemini-code.html"
+   "source_url": "https://securityaffairs.com/206852/ai/hackers-breach-google-testing-environment-and-steal-gemini-code.html",
+   "tech": {
+    "family": "Not disclosed",
+    "actor": "Not named",
+    "vector": "Employee credential used by an intruder, per Google",
+    "how": "The intruder used an employee credential to copy code from two Gemini models in a testing environment. Google reports no altered models and no customer data access.",
+    "cves": [],
+    "defend": [
+     "Restrict and monitor credentials with access to model-testing environments (general guidance)"
+    ]
+   }
   },
   {
    "id": "fr-interior-2026-12-24",
@@ -800,6 +1132,26 @@
    "major": false
   },
   {
+   "id": "pse-pl-2026-12-21",
+   "date": "2026-12-21",
+   "title": "Polish grid operator PSE takes corporate website offline after cyberattack",
+   "summary": "PSE took its corporate website down after a cyberattack and restored it once it was satisfied no weaknesses remained. The operator told Polish media that grid-management and market-data systems were not compromised and power supply continued normally. No attacker has been named.",
+   "category": "Critical infrastructure",
+   "region": "Europe",
+   "country": "Poland",
+   "sector": "Energy (transmission system operator)",
+   "status": "Website restored; grid operations unaffected per PSE",
+   "confidence": "reported",
+   "domain": "IT",
+   "crit": true,
+   "impact": 2,
+   "source_name": "Security Boulevard - Daily OT Security News (citing TVP World, Anadolu, Bloomberg)",
+   "source_url": "https://securityboulevard.com/2026/12/daily-ot-security-news-december-24-2026/",
+   "major": false,
+   "lat": 52.2297,
+   "lon": 21.0122
+  },
+  {
    "id": "orlando-2026-12-20",
    "date": "2026-12-20",
    "title": "Orlando Health hospitals fall back to paper after AI-powered ARTEX attack",
@@ -870,7 +1222,17 @@
    "lat": 52.2,
    "lon": 19.4,
    "source_name": "The Record",
-   "source_url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions"
+   "source_url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
+   "tech": {
+    "family": "Not disclosed (a minister said ransomware was used)",
+    "actor": "Not named",
+    "vector": "Not disclosed",
+    "how": "The attack disrupted card payments at filling stations and halted gas trading in four countries. Refineries and power plants reportedly kept running.",
+    "cves": [],
+    "defend": [
+     "Keep payment and trading IT separated from production networks (general guidance)"
+    ]
+   }
   },
   {
    "id": "hhnk-2026-12-10",
@@ -891,7 +1253,41 @@
    "lat": 52.63,
    "lon": 4.75,
    "source_name": "H2O Waternetwerk",
-   "source_url": "https://h2owaternetwerk.nl/hollands-noorderkwartier-verloor-enkele-dagen-zicht-op-gemalen-en-stuwen-als-gevolg-van-cyberaanval/"
+   "source_url": "https://h2owaternetwerk.nl/hollands-noorderkwartier-verloor-enkele-dagen-zicht-op-gemalen-en-stuwen-als-gevolg-van-cyberaanval/",
+   "tech": {
+    "family": "Not disclosed",
+    "actor": "Not named.",
+    "vector": "Exploitation of a flaw in Microsoft .NET Framework (no CVE given in the article).",
+    "how": "Affected servers were isolated and internet traffic blocked. Remote control of hundreds of pumping stations and weirs was lost for several days, while the installations kept running and staff checked them on site. Water-management and crisis processes were reportedly not affected.",
+    "cves": [],
+    "defend": [
+     "Blocking internet traffic and isolating servers contained the incident.",
+     "HHNK says it will continue its existing improvement projects with priority."
+    ]
+   },
+   "controls": {
+    "note": "Mapped by this dashboard from the attack behaviour described; indicative, not from the source.",
+    "items": [
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 5.1",
+      "name": "Network segmentation",
+      "why": "Keeps IT servers and the remote-supervision network separate, so an IT compromise does not cut off supervision."
+     },
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 7.4",
+      "name": "Control system recovery and reconstitution",
+      "why": "Lets remote view and control be restored quickly after servers are isolated."
+     },
+     {
+      "std": "IEC 62443-2-3",
+      "ref": "",
+      "name": "Patch management",
+      "why": "Speeds up fixing exposed framework flaws on servers that support control systems."
+     }
+    ]
+   }
   },
   {
    "id": "czech-2026-12-10",
@@ -982,6 +1378,29 @@
     "how": "The UK says a July campaign targeted industrial devices. The source names only an unnamed UK firm and gives no device types or techniques.",
     "cves": [],
     "defend": []
+   },
+   "controls": {
+    "note": "Mapped by this dashboard from the attack behaviour described; indicative, not from the source.",
+    "items": [
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 5.2",
+      "name": "Zone boundary protection",
+      "why": "Limits reachability of industrial devices from untrusted networks."
+     },
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 1.13",
+      "name": "Access via untrusted networks",
+      "why": "Controls and authenticates remote access to devices."
+     },
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 7.8",
+      "name": "Control system component inventory",
+      "why": "Knowing which devices are exposed helps find and isolate them."
+     }
+    ]
    }
   },
   {
@@ -1031,6 +1450,41 @@
      "Keep a known-good record of controller values so changes are detectable.",
      "Use Dragos Platform detections for TURNTAG and STRUVITE (vendor advice)."
     ]
+   },
+   "controls": {
+    "note": "Mapped by this dashboard from the attack behaviour described; indicative, not from the source.",
+    "items": [
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 5.2",
+      "name": "Zone boundary protection",
+      "why": "Blocks inbound connections from the internet to the PLCs."
+     },
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 1.13",
+      "name": "Access via untrusted networks",
+      "why": "Any remote access must be authenticated and pass through a controlled path."
+     },
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 7.7",
+      "name": "Least functionality",
+      "why": "Unneeded exposed services such as external EtherNet/IP are turned off."
+     },
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 3.4",
+      "name": "Software and information integrity",
+      "why": "Altered controller values and configuration can be detected."
+     },
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 6.2",
+      "name": "Continuous monitoring",
+      "why": "Unexpected CIP sessions from external addresses raise an alert."
+     }
+    ]
    }
   },
   {
@@ -1060,8 +1514,319 @@
     "how": "The company shut down network systems as a precaution and production stopped. It is unclear which systems were hit, or whether data was encrypted or stolen. The source does not say whether OT was involved.",
     "cves": [],
     "defend": []
+   },
+   "controls": {
+    "note": "Mapped by this dashboard from the attack behaviour described; indicative, not from the source. The source does not say whether OT was involved, so this applies only if production systems were affected.",
+    "items": [
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 5.1",
+      "name": "Network segmentation",
+      "why": "Limits how far an IT compromise can spread into production networks."
+     },
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 7.3",
+      "name": "Control system backup",
+      "why": "Keeps recoverable copies of control-system configurations."
+     },
+     {
+      "std": "IEC 62443-3-3",
+      "ref": "SR 7.4",
+      "name": "Control system recovery and reconstitution",
+      "why": "Shortens the time to restart plants after a precautionary shutdown."
+     }
+    ]
    }
   }
  ],
- "schema_note": "tech (optional): family, actor, vector, how, targets, cves[{id,note}], ttps[{id,name}], ttps_note, defend[], also"
+ "schema_note": "tech (optional): family, actor, vector, how, targets, cves[{id,note}], ttps[{id,name}], ttps_note, defend[], also; controls {note, items[{std,ref,name,why}]}; advisories[] {id,date,vendor,products,title,severity,cvss,cves[],summary,status,exploited,sector,source_name,source_url}",
+ "advisories": [
+  {
+   "id": "carel-boss-cve-2026-149358",
+   "date": "2026-12-29",
+   "vendor": "CAREL",
+   "products": "boss refrigeration/HVAC supervisors (fixed in SP 1.15.0)",
+   "title": "CAREL boss supervisors: predictable built-in admin account exploited",
+   "severity": "Critical",
+   "cvss": 9.3,
+   "cves": [
+    "CVE-2026-149358"
+   ],
+   "summary": "A built-in privileged account with predictable credentials gives remote administrative access to the web interface, and CAREL says it saw exploitation in November. Set points, schedules and alarms can be changed.",
+   "status": "Patch available",
+   "exploited": true,
+   "sector": "Refrigeration / HVAC",
+   "source_name": "The Hacker News",
+   "source_url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+  },
+  {
+   "id": "icsa-26-351-06",
+   "date": "2026-12-17",
+   "vendor": "Netis Systems",
+   "products": "MW5360 through V1.0.1.7563",
+   "title": "Netis MW5360 router has a hidden management function",
+   "severity": "Critical",
+   "cvss": 10.0,
+   "cves": [
+    "CVE-2026-144285"
+   ],
+   "summary": "A hidden web-management function makes the device remotely controllable. The vendor has not responded to CISA.",
+   "status": "No fix announced",
+   "exploited": false,
+   "sector": null,
+   "source_name": "Security Online",
+   "source_url": "https://securityonline.info/cisa-ics-advisories-december-2026-34-flaws/"
+  },
+  {
+   "id": "icsa-26-351-09",
+   "date": "2026-12-17",
+   "vendor": "Tycon Systems",
+   "products": "TPDIN-SC48-20 V3 (fixed in 3.2.0)",
+   "title": "Tycon power monitor: missing authentication, unsigned firmware and hard-coded credentials",
+   "severity": "Critical",
+   "cvss": 10.0,
+   "cves": [
+    "CVE-2026-149932",
+    "CVE-2026-149933",
+    "CVE-2026-149934"
+   ],
+   "summary": "Six flaws let an unauthenticated attacker operate physical relays, push unsigned firmware and log in with hard-coded Telnet and SNMP credentials.",
+   "status": "Patch available",
+   "exploited": false,
+   "sector": null,
+   "source_name": "Security Online",
+   "source_url": "https://securityonline.info/cisa-ics-advisories-december-2026-34-flaws/"
+  },
+  {
+   "id": "icsa-26-351-01",
+   "date": "2026-12-17",
+   "vendor": "Crebri Technologies",
+   "products": "ERP, all builds",
+   "title": "Crebri ERP password-reset token exposure",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "cves": [
+    "CVE-2026-147536"
+   ],
+   "summary": "A weak password-reset mechanism exposes reset tokens. The vendor has not responded to CISA.",
+   "status": "No fix announced",
+   "exploited": false,
+   "sector": null,
+   "source_name": "Security Online",
+   "source_url": "https://securityonline.info/cisa-ics-advisories-december-2026-34-flaws/"
+  },
+  {
+   "id": "icsa-26-351-02",
+   "date": "2026-12-17",
+   "vendor": "DPS Telecom",
+   "products": "NetGuardian832-G5 v5.0B through v5.6I.0093",
+   "title": "DPS Telecom NetGuardian832-G5: 16 flaws including IP-based authentication spoofing",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "cves": [
+    "CVE-2026-134911"
+   ],
+   "summary": "The monitoring unit has 16 CVEs, among them authentication spoofing, buffer overflows, plaintext passwords and hard-coded keys. The product is end-of-life.",
+   "status": "No fix announced",
+   "exploited": false,
+   "sector": null,
+   "source_name": "Security Online",
+   "source_url": "https://securityonline.info/cisa-ics-advisories-december-2026-34-flaws/"
+  },
+  {
+   "id": "icsa-26-351-04",
+   "date": "2026-12-17",
+   "vendor": "LPD-MAX",
+   "products": "LPD-503, all builds",
+   "title": "LPD-MAX LPD-503 exposes network and Modbus settings without authentication",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "cves": [
+    "CVE-2026-123793"
+   ],
+   "summary": "Network and Modbus configuration can be read and changed without logging in. The vendor has not responded to CISA.",
+   "status": "No fix announced",
+   "exploited": false,
+   "sector": null,
+   "source_name": "Security Online",
+   "source_url": "https://securityonline.info/cisa-ics-advisories-december-2026-34-flaws/"
+  },
+  {
+   "id": "icsa-26-351-07",
+   "date": "2026-12-17",
+   "vendor": "Tenda Technology",
+   "products": "HG15 through 4.0.0-260302",
+   "title": "Tenda HG15: hard-coded admin passwords and local Telnet backdoor",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "cves": [
+    "CVE-2026-134905",
+    "CVE-2026-146410"
+   ],
+   "summary": "The device ships with hard-coded administrator passwords and a local Telnet backdoor. The vendor has not responded to CISA.",
+   "status": "No fix announced",
+   "exploited": false,
+   "sector": null,
+   "source_name": "Security Online",
+   "source_url": "https://securityonline.info/cisa-ics-advisories-december-2026-34-flaws/"
+  },
+  {
+   "id": "icsa-26-351-08",
+   "date": "2026-12-17",
+   "vendor": "Tozed Kangwei",
+   "products": "ZLT X300 (versions not stated)",
+   "title": "Tozed ZLT X300 OS command injection via a rogue LTE base station",
+   "severity": "High",
+   "cvss": 8.8,
+   "cves": [
+    "CVE-2026-147761"
+   ],
+   "summary": "An attacker operating a rogue LTE base station can run operating-system commands on the device. The vendor has not responded to CISA.",
+   "status": "No fix announced",
+   "exploited": false,
+   "sector": null,
+   "source_name": "Security Online",
+   "source_url": "https://securityonline.info/cisa-ics-advisories-december-2026-34-flaws/"
+  },
+  {
+   "id": "icsa-26-351-05",
+   "date": "2026-12-17",
+   "vendor": "Lantronix",
+   "products": "EDS5000 (fixed in 2.3.0.1R1)",
+   "title": "Lantronix EDS5000 root service follows symbolic links",
+   "severity": "High",
+   "cvss": 7.4,
+   "cves": [
+    "CVE-2026-147700"
+   ],
+   "summary": "An unauthenticated root service on TCP port 8887 follows symbolic links.",
+   "status": "Patch available",
+   "exploited": false,
+   "sector": null,
+   "source_name": "Security Online",
+   "source_url": "https://securityonline.info/cisa-ics-advisories-december-2026-34-flaws/"
+  },
+  {
+   "id": "icsa-26-351-03",
+   "date": "2026-12-17",
+   "vendor": "Inductive Automation",
+   "products": "Ignition 8.1 and 8.3.0 through 8.3.10 (fixed in 8.3.11)",
+   "title": "Ignition does not enforce a legacy database permission",
+   "severity": "Medium",
+   "cvss": 6.5,
+   "cves": [
+    "CVE-2026-146833"
+   ],
+   "summary": "A legacy database permission is not enforced, which can give users access they should not have.",
+   "status": "Patch available",
+   "exploited": false,
+   "sector": null,
+   "source_name": "Security Online",
+   "source_url": "https://securityonline.info/cisa-ics-advisories-december-2026-34-flaws/"
+  },
+  {
+   "id": "icsa-26-344-04",
+   "date": "2026-12-10",
+   "vendor": "Sungrow",
+   "products": "Logger1000A before LOGGER-SV300.001.00.P065B002",
+   "title": "Sungrow Logger1000A: weak service login, static reset keys, hard-coded logins, rogue firmware",
+   "severity": "Critical",
+   "cvss": 9.9,
+   "cves": [
+    "CVE-2026-125936",
+    "CVE-2026-125938",
+    "CVE-2026-125935",
+    "CVE-2026-125937"
+   ],
+   "summary": "Four flaws in the solar data logger allow service-login bypass, password-reset abuse, hard-coded logins and loading of unsigned firmware.",
+   "status": "Unknown",
+   "exploited": false,
+   "sector": "Energy",
+   "source_name": "Security Online",
+   "source_url": "https://securityonline.info/cisa-ics-security-advisories-sungrow-cirrus-link-dynon/"
+  },
+  {
+   "id": "icsa-26-344-01",
+   "date": "2026-12-10",
+   "vendor": "Cirrus Link",
+   "products": "MQTT Engine, Transmission and Cloud Injectors 3.4.6 to 5.0.4 (fixed in 4.0.37 and 5.0.5)",
+   "title": "Cirrus Link MQTT modules for Ignition: empty admin password and static shutdown password",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "cves": [
+    "CVE-2026-129747",
+    "CVE-2026-134908"
+   ],
+   "summary": "An H2 database open on ports 9092 to 9098 has an empty admin password, and a static password allows shutdown with no log entry.",
+   "status": "Patch available",
+   "exploited": false,
+   "sector": null,
+   "source_name": "Security Online",
+   "source_url": "https://securityonline.info/cisa-ics-security-advisories-sungrow-cirrus-link-dynon/"
+  },
+  {
+   "id": "icsa-26-344-05",
+   "date": "2026-12-10",
+   "vendor": "Sunhillo",
+   "products": "Sureline radar software before 9.1.5",
+   "title": "Sunhillo Sureline: remote root command injection and login bypass",
+   "severity": "Critical",
+   "cvss": 9.8,
+   "cves": [
+    "CVE-2026-91031",
+    "CVE-2026-112352",
+    "CVE-2026-112351",
+    "CVE-2026-119676",
+    "CVE-2026-105819",
+    "CVE-2026-112350"
+   ],
+   "summary": "A CGI flaw allows remote commands as root and a forged username cookie bypasses login. Six flaws in total.",
+   "status": "Unknown",
+   "exploited": false,
+   "sector": "Aviation",
+   "source_name": "Security Online",
+   "source_url": "https://securityonline.info/cisa-ics-security-advisories-sungrow-cirrus-link-dynon/"
+  },
+  {
+   "id": "icsa-26-344-03",
+   "date": "2026-12-10",
+   "vendor": "Dynon",
+   "products": "SkyView HDX SV-HDX1100/800 up to 16.7.2.12073",
+   "title": "Dynon SkyView HDX flight displays: authentication flaws and autopilot servo lock bypass",
+   "severity": "Critical",
+   "cvss": 9.3,
+   "cves": [
+    "CVE-2026-126927",
+    "CVE-2026-126928",
+    "CVE-2026-126929",
+    "CVE-2026-126930"
+   ],
+   "summary": "Authentication bugs allow root shells or file access, and one flaw bypasses software locks on autopilot servos. There is no patch, and Dynon did not respond to CISA.",
+   "status": "No fix announced",
+   "exploited": false,
+   "sector": "Aviation",
+   "source_name": "Security Online",
+   "source_url": "https://securityonline.info/cisa-ics-security-advisories-sungrow-cirrus-link-dynon/"
+  },
+  {
+   "id": "icsa-26-344-02",
+   "date": "2026-12-10",
+   "vendor": "CyberPower",
+   "products": "PowerPanel Business 4.12.4 (update to 4.13)",
+   "title": "CyberPower PowerPanel Business: path traversal enabling code execution",
+   "severity": "Critical",
+   "cvss": 9.1,
+   "cves": [
+    "CVE-2026-123004",
+    "CVE-2026-120992"
+   ],
+   "summary": "A path traversal through profile imports can lead to code execution on Windows, and a logged-in user can upload files without restriction.",
+   "status": "Patch available",
+   "exploited": false,
+   "sector": null,
+   "source_name": "Security Online",
+   "source_url": "https://securityonline.info/cisa-ics-security-advisories-sungrow-cirrus-link-dynon/"
+  }
+ ]
 }
